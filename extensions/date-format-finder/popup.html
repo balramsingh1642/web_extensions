@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Date Format Finder</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="title-wrap">
+        <h1 class="title">Date Format Finder</h1>
+        <span class="badge">V3</span>
+      </div>
+      <button id="clearBtn" class="clear-btn" type="button">Clear</button>
+    </header>
+
+    <section class="presets" aria-label="Sample dates">
+      <button class="chip" type="button" data-sample="01/02/2026">01/02/2026</button>
+      <button class="chip" type="button" data-sample="2026-10-12">2026-10-12</button>
+      <button class="chip" type="button" data-sample="15-Jan-2026">15-Jan-2026</button>
+      <button class="chip" type="button" data-sample="2026-10-12 16:30:00">2026-10-12 16:30:00</button>
+    </section>
+
+    <section class="field-group">
+      <label class="field-label" for="dateInput">INPUT DATE STRING</label>
+      <input
+        id="dateInput"
+        class="date-input"
+        type="text"
+        spellcheck="false"
+        autocomplete="off"
+        placeholder="e.g. 01/02/2026 or 15-Jan-2026"
+      />
+    </section>
+
+    <section class="field-group">
+      <div class="field-label">DETECTED FORMAT</div>
+      <div id="formatBox" class="format-box">
+        <span id="detectedFormat" class="format-text">dd/MM/yyyy</span>
+      </div>
+    </section>
+
+    <section id="ambiguityBanner" class="ambiguity-banner hidden">
+      <span id="ambiguityText">Ambiguous day/month (both &le; 12).</span>
+      <button id="switchOrderBtn" class="inline-btn" type="button">Switch to MM/dd</button>
+    </section>
+
+    <section class="card row-card">
+      <span class="card-label">Default Ambiguity Order:</span>
+      <button id="defaultOrderBtn" class="pill-btn" type="button">Day First (dd/MM)</button>
+    </section>
+
+    <section class="card tokens-card">
+      <div class="card-label">Parsed Tokens:</div>
+      <div id="tokensGrid" class="tokens-grid"></div>
+    </section>
+
+    <section class="actions">
+      <button id="copyBtn" class="primary-btn" type="button">Copy Format</button>
+      <button id="pasteBtn" class="secondary-btn" type="button">Paste Date</button>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

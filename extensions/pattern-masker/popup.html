@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pattern Masker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">NC</div>
+        <div>
+          <h1 class="title">Pattern Masker</h1>
+          <p class="subtitle">0-9 &rarr; <strong>N</strong> | A-Z &rarr; <strong>C</strong></p>
+        </div>
+      </div>
+      <button id="clearBtn" class="ghost-btn" type="button">Clear</button>
+    </header>
+
+    <div class="divider"></div>
+
+    <section class="presets" aria-label="Sample presets">
+      <button class="chip" type="button" data-sample="1234">1234</button>
+      <button class="chip" type="button" data-sample="367SBSB11">367SBSB11</button>
+      <button class="chip" type="button" data-sample="ABC-123-xyz">ABC-123-xyz</button>
+    </section>
+
+    <section class="field-group">
+      <div class="field-header">
+        <label for="inputText">Input Text</label>
+        <span id="inputCount" class="char-count">0 chars</span>
+      </div>
+      <textarea
+        id="inputText"
+        class="box input-box"
+        rows="3"
+        spellcheck="false"
+        placeholder="Type or paste any text (e.g. 367SBSB11)..."
+      ></textarea>
+    </section>
+
+    <section class="field-group">
+      <div class="field-header">
+        <label for="outputText">Masked Output (N/C)</label>
+        <span id="outputCount" class="char-count">0 chars</span>
+      </div>
+      <textarea
+        id="outputText"
+        class="box output-box"
+        rows="3"
+        readonly
+        spellcheck="false"
+        placeholder="Masked pattern appears here..."
+      ></textarea>
+    </section>
+
+    <section class="actions">
+      <button id="copyBtn" class="primary-btn" type="button">Copy Output</button>
+      <button id="pasteBtn" class="secondary-btn" type="button">Paste</button>
+    </section>
+
+    <footer class="footer">
+      <span id="statusText">Ready</span>
+      <span>Preserves symbols &amp; spaces</span>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

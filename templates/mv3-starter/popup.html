@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{NAME}}</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">{{BADGE}}</div>
+        <div>
+          <h1 class="title">{{NAME}}</h1>
+          <p class="subtitle">Free Browser Utility</p>
+        </div>
+      </div>
+      <button id="clearBtn" class="ghost-btn" type="button">Clear</button>
+    </header>
+
+    <section class="field">
+      <label for="inputBox">Input</label>
+      <textarea id="inputBox" rows="3" placeholder="Enter text..."></textarea>
+    </section>
+
+    <section class="field">
+      <label for="outputBox">Output</label>
+      <textarea id="outputBox" rows="3" readonly></textarea>
+    </section>
+
+    <button id="copyBtn" class="primary-btn" type="button">Copy Output</button>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

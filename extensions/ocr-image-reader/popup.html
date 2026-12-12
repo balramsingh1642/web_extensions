@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCR - Image Reader</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <img src="icons/icon48.png" alt="" class="logo-icon" width="24" height="24" />
+      <h1 class="title">OCR - Image Reader</h1>
+    </header>
+
+    <section class="action-row">
+      <button id="oneTimeBtn" class="btn btn-outline" type="button">One-time OCR</button>
+      <button id="selectRegionBtn" class="btn btn-primary" type="button">+ Select New Region</button>
+    </section>
+
+    <section class="regions-section">
+      <div class="section-header">
+        <span class="section-label">SAVED REGIONS</span>
+        <span id="siteBadge" class="site-badge"></span>
+      </div>
+
+      <p id="emptyState" class="empty-state">
+        Nothing saved for this site yet. Draw a region over the text you want to read;
+        it will be kept here for one-click re-runs.
+      </p>
+
+      <ul id="regionsList" class="regions-list hidden"></ul>
+    </section>
+
+    <section id="lastResultBox" class="result-box hidden">
+      <div class="result-header">
+        <span class="section-label">LAST RESULT</span>
+        <button id="copyLastBtn" class="mini-btn" type="button">Copy</button>
+      </div>
+      <pre id="lastResultText" class="result-text"></pre>
+    </section>
+
+    <div class="divider"></div>
+
+    <footer class="footer">
+      <span id="engineStatus" class="engine-status"></span>
+      <button id="openSettingsBtn" class="btn btn-settings" type="button">Open Settings</button>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
